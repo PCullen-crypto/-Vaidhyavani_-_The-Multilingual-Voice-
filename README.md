@@ -7,6 +7,10 @@ Multilingual Pan-India (`22+1` Indian languages) Symptoms Voice Upload and diale
 1. **Language Selection**: Choose any of the 22 scheduled Indian languages plus Indian English (with Telugu default) on the welcome screen.
 2. **Symptoms Voice Upload**: Record live voice audio, upload an audio file (`.wav`, `.mp3`, `.webm`, `.m4a`, `.ogg`, `.aac`, `.flac` up to 20 MB), or type symptoms to receive bilingual guidance, zero-wait emergency `108` / `112` red-flag screening, and a structured clinical summary.
 
+## Medical Disclaimer
+
+VaidyaVani is an informational communication and preliminary symptom-guidance prototype only and **does not provide medical diagnosis, medical advice, or treatment**. It is not a substitute for consultation with a qualified healthcare professional. If you or someone else experiences severe or life-threatening symptoms, seek immediate emergency medical care or call local emergency services (**108** / **112** in India).
+
 ## Quick Start (One-Command Docker)
 
 No API keys or secrets are required to build, launch, and run the application.
