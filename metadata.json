@@ -1,0 +1,11 @@
+{
+  "name": "Remix Remix VaidyaVani — The Healing Voice.",
+  "description": "Mobile-first, voice-first Pan-India healthcare PWA supporting all 22 scheduled Indian languages with Telugu default, starting with language selection followed by dialect symptoms voice upload, zero-wait emergency triage, and bilingual guidance.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

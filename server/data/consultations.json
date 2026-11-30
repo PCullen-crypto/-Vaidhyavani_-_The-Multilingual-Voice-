@@ -1,0 +1,29 @@
+[
+  {
+    "id": "cons-1796038414667",
+    "createdAt": "2026-11-30T11:33:34.667Z",
+    "patientName": "Anonymous Patient",
+    "ageGroup": "Adult",
+    "languageCode": "te",
+    "languageName": "Telugu",
+    "nativeLanguageName": "తెలుగు",
+    "dialectTranscript": "severe chest pain and difficulty breathing",
+    "vernacularGuidance": "ఈ లక్షణాలకు తక్షణ అత్యవసర వైద్య చికిత్స అవసరం. దయచేసి వెంటనే సమీపంలోని ఆసుపత్రికి వెళ్లండి లేదా అత్యవసర అంబులెన్స్ కోసం 108 లేదా 112 కు ఇప్పుడే కాల్ చేయండి. ఆహారం లేదా నీరు తీసుకోకండి, సురక్షితంగా కూర్చుని లేదా పడుకుని ఆసుపత్రికి చేరుకోండి.",
+    "redFlagsDetected": true,
+    "clinicalSummary": {
+      "chiefComplaint": "Acute Chest Pain / Possible Cardiac Emergency",
+      "duration": "Acute / Immediate",
+      "severity": "Critical",
+      "redFlags": [
+        "Acute Chest Pain / Possible Cardiac Emergency",
+        "severe chest pain and difficulty breathing"
+      ],
+      "possibleDifferentials": [
+        "Acute Chest Pain / Possible Cardiac Emergency"
+      ],
+      "recommendedTriageAction": "Immediate hospitalization via 108 or 112 emergency ambulance or nearest ER; no home or dietary delay."
+    },
+    "status": "Escalated",
+    "source": "Voice Web App"
+  }
+]

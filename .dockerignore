@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+dist
+dev-dist
+build
+coverage
+*.log
+.aistudio
+.DS_Store

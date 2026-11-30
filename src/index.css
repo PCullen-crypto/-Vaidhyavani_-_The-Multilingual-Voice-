@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #030810;
+    color: #1C1917;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Elder-friendly focus rings & reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Lightweight compositor-only rotation for brand emblem */
+@keyframes vv-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vv-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.vv-orbit-cw {
+  animation: vv-orbit-cw 14s linear infinite;
+  will-change: transform;
+}
+
+.vv-orbit-ccw {
+  animation: vv-orbit-ccw 14s linear infinite;
+  will-change: transform;
+}
+
+.vv-sparkle-orbit {
+  animation: vv-orbit-ccw 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes vv-sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.vv-sparkle-twinkle {
+  animation: vv-sparkle-twinkle 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.vv-sparkle-twinkle-delay {
+  animation: vv-sparkle-twinkle 2.2s ease-in-out 1.1s infinite;
+  will-change: transform, opacity;
+}
+
+/* Twilight Majestic Mode Transition (compositor-only, auto-ends at opacity 0 for low-RAM devices) */
+@keyframes vv-twilight-veil {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vv-twilight-ribbon {
+  0% {
+    opacity: 0;
+    transform: translate3d(-55%, 0, 0);
+  }
+  28% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(55%, 0, 0);
+  }
+}
+
+@keyframes vv-sparkle-spill {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx) * 0.22), calc(var(--sy) * 0.22), 0) scale(1.15) rotate(calc(var(--sr) * 0.3));
+  }
+  70% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.25) rotate(var(--sr));
+  }
+}
+
+.vv-twilight-veil {
+  animation: vv-twilight-veil 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity;
+}
+
+.vv-twilight-ribbon {
+  animation: vv-twilight-ribbon 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.vv-twilight-ribbon-secondary {
+  animation: vv-twilight-ribbon 1.35s cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.vv-sparkle-spill {
+  opacity: 0;
+  animation: vv-sparkle-spill 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.vv-sparkle-glow {
+  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.85)) drop-shadow(0 0 12px rgba(165, 243, 252, 0.45));
+}
+
+@keyframes vv-cosmos-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes vv-cosmos-twinkle-soft {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes vv-galaxy-drift {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.vv-cosmos-twinkle {
+  animation: vv-cosmos-twinkle 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.vv-cosmos-twinkle-slow {
+  animation: vv-cosmos-twinkle-soft 6.5s ease-in-out 1.6s infinite;
+  will-change: opacity;
+}
+
+.vv-galaxy-drift {
+  animation: vv-galaxy-drift 110s linear infinite;
+  will-change: transform;
+}
+
+/* Print / Save Doctor Visit Summary Layout */
+@page {
+  margin: 14mm;
+  size: auto;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .vv-no-print {
+    display: none !important;
+  }
+
+  .vv-print-sheet {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .vv-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
